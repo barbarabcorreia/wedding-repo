@@ -891,6 +891,7 @@
         <ul>
             <li><a href="#inicio" onclick="showPage('inicio')" class="active">Início</a></li>
             <li><a href="#fotografias" onclick="showPage('fotografias')">Fotografias</a></li>
+            <li><a href="#lua-de-mel" onclick="showPage('lua-de-mel')">Fotos Lua de Mel</a></li>
             <li><a href="#cool-brave" onclick="showPage('cool-brave')">Cool.Brave</a></li>        </ul>
     </nav>
 
@@ -911,6 +912,8 @@
             </div>
             
             <a href="#fotografias" onclick="showPage('fotografias')" class="cta-button">Ver as fotografias</a>
+            <a href="#lua-de-mel" onclick="showPage('lua-de-mel')" class="cta-button">Fotos da Lua de Mel</a>
+            <a href="#cool-brave" onclick="showPage('cool-brave')" class="cta-button">Cool.Brave</a>
         </div>
 
         <!-- FOTOGRAFIAS -->
@@ -949,6 +952,23 @@
                 <a href="https://clients.luxphoto.pt/client/barbara-tomas" target="_blank" rel="noopener" class="cta-button">Ver todas as fotos</a>
             </div>
             <p class="fotos-credit">Fotografia: Tiago Sales e Nuno Pereira · <a href="https://www.instagram.com/luxphoto.pt/" target="_blank" rel="noopener">LUX Photo</a></p>
+        </div>
+
+        <!-- FOTOS LUA DE MEL -->
+        <div id="lua-de-mel" class="page">
+            <h1>Fotos Lua de Mel</h1>
+
+            <p class="fotos-intro">
+                A nossa aventura a dois continua! Aqui ficam algumas das nossas fotografias preferidas da lua de mel.
+            </p>
+
+            <div class="fotos-grid">
+                <a href="images/lua-de-mel/01.jpg"><img src="images/lua-de-mel/01.jpg" alt="Lua de Mel 1" loading="lazy" decoding="async"></a>
+                <a href="images/lua-de-mel/02.jpg"><img src="images/lua-de-mel/02.jpg" alt="Lua de Mel 2" loading="lazy" decoding="async"></a>
+                <a href="images/lua-de-mel/03.jpg"><img src="images/lua-de-mel/03.jpg" alt="Lua de Mel 3" loading="lazy" decoding="async"></a>
+                <a href="images/lua-de-mel/04.jpg"><img src="images/lua-de-mel/04.jpg" alt="Lua de Mel 4" loading="lazy" decoding="async"></a>
+                <a href="images/lua-de-mel/05.jpg"><img src="images/lua-de-mel/05.jpg" alt="Lua de Mel 5" loading="lazy" decoding="async"></a>
+            </div>
         </div>
 
         <!-- COOL.BRAVE -->
@@ -1069,11 +1089,13 @@
     </div>
     <script>
         (function () {
-            const links = Array.from(document.querySelectorAll('.fotos-grid a'));
             const box = document.getElementById('lightbox');
-            if (!box || !links.length) return;
+            if (!box) return;
+            const grids = document.querySelectorAll('.fotos-grid');
+            if (!grids.length) return;
             const img = box.querySelector('img');
             const count = box.querySelector('.lb-count');
+            let links = [];
             let current = 0;
 
             function show(i) {
@@ -1083,7 +1105,8 @@
                 count.textContent = (current + 1) + ' / ' + links.length;
             }
 
-            function open(i) {
+            function open(galleryLinks, i) {
+                links = galleryLinks;
                 show(i);
                 box.classList.add('open');
             }
@@ -1093,10 +1116,13 @@
                 img.removeAttribute('src');
             }
 
-            links.forEach((a, i) => a.addEventListener('click', e => {
-                e.preventDefault();
-                open(i);
-            }));
+            grids.forEach(grid => {
+                const galleryLinks = Array.from(grid.querySelectorAll('a'));
+                galleryLinks.forEach((a, i) => a.addEventListener('click', e => {
+                    e.preventDefault();
+                    open(galleryLinks, i);
+                }));
+            });
 
             box.querySelector('.lb-close').addEventListener('click', close);
             box.querySelector('.lb-prev').addEventListener('click', e => { e.stopPropagation(); show(current - 1); });
