@@ -214,6 +214,20 @@
             transform: translateY(-2px);
         }
 
+        .inicio-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin: 40px auto 0;
+        }
+
+        .inicio-buttons .cta-button {
+            margin: 0;
+            width: auto;
+            padding: 15px 26px;
+        }
+
         /* Cerimónia page */
         .events {
             display: flex;
@@ -737,6 +751,14 @@
                 grid-auto-rows: 130px;
                 gap: 8px;
             }
+
+            #lm-grid.is-collapsed a:nth-child(n+15) {
+                display: none;
+            }
+
+            #lua-de-mel {
+                padding-bottom: 120px;
+            }
         }
 
         @media (max-width: 480px) {
@@ -773,8 +795,9 @@
             }
 
             h1 {
-                font-size: 72px;
+                font-size: 80px;
                 letter-spacing: 0.01em;
+                margin-top: 4px;
                 /* Maintain single line properties */
                 white-space: nowrap;
                 overflow: visible;
@@ -848,6 +871,17 @@
 
             .hotels {
                 grid-template-columns: 1fr;
+            }
+
+            .inicio-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .inicio-buttons .cta-button {
+                width: 250px;
+                padding: 15px;
             }
 
         }
@@ -945,9 +979,11 @@
                 <p>Conheçam a Cool.Brave e envolvam-se!</p>
             </div>
             
-            <a href="#fotografias" onclick="showPage('fotografias')" class="cta-button">Fotografias do Casamento</a>
-            <a href="#lua-de-mel" onclick="showPage('lua-de-mel')" class="cta-button">Fotos Lua de Mel</a>
-            <a href="#cool-brave" onclick="showPage('cool-brave')" class="cta-button">Cool.Brave</a>
+            <div class="inicio-buttons">
+                <a href="#fotografias" onclick="showPage('fotografias')" class="cta-button">Fotografias do Casamento</a>
+                <a href="#lua-de-mel" onclick="showPage('lua-de-mel')" class="cta-button">Fotos Lua de Mel</a>
+                <a href="#cool-brave" onclick="showPage('cool-brave')" class="cta-button">Cool.Brave</a>
+            </div>
         </div>
 
         <!-- FOTOGRAFIAS -->
