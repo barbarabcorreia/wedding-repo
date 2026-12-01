@@ -765,7 +765,7 @@
             }
 
             #lua-de-mel {
-                padding-bottom: 180px;
+                padding-bottom: 60px;
             }
         }
 
@@ -803,7 +803,7 @@
             }
 
             #inicio {
-                padding-bottom: 180px;
+                padding-bottom: 60px;
             }
 
             h1 {
@@ -862,8 +862,10 @@
 
             .page.active {
                 height: calc(100vh - var(--nav-offset));
+                height: calc(100dvh - var(--nav-offset));
                 overflow-y: auto;
-                padding-bottom: 180px;
+                overflow-x: hidden;
+                padding-bottom: 60px;
                 -webkit-overflow-scrolling: touch;
                 scrollbar-width: none;
                 -ms-overflow-style: none;
@@ -950,6 +952,7 @@
 
             #inicio.active {
                 min-height: calc(100vh - var(--nav-offset));
+                min-height: calc(100dvh - var(--nav-offset));
                 display: flex;
                 flex-direction: column;
                 justify-content: flex-start;
