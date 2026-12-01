@@ -464,44 +464,7 @@
             color: var(--green);
             border-color: var(--green);
         }
-       
-        /* Querem juntar-se */
-        .cb-join {
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 36px 32px;
-            border: 2px solid var(--pink);
-            border-radius: 12px;
-            text-align: center;
-        }
 
-        .cb-join p + p {
-            margin-top: 12px;
-        }
-
-        @media (max-width: 600px) {
-            .cb-split {
-                grid-template-columns: 1fr;
-                gap: 32px;
-            }
-
-            .cb-col {
-                padding: 0;
-            }
-
-            .cb-col + .cb-col {
-                border-left: none;
-                border-top: 1px solid var(--pink);
-                padding-top: 32px;
-            }
-
-            .cb-join {
-                padding: 24px 16px 20px;
-            }
-
-            .cb-block h3, .cb-col h3, .cb-join h3 {
-                font-size: 22px;
-            }
         /* Já fizemos / Vamos fazer */
         .cb-split {
             display: grid;
@@ -551,7 +514,43 @@
             color: var(--red);
         }
 
-       
+        /* Querem juntar-se */
+        .cb-join {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 36px 32px;
+            border: 2px solid var(--pink);
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .cb-join p + p {
+            margin-top: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .cb-split {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .cb-col {
+                padding: 0;
+            }
+
+            .cb-col + .cb-col {
+                border-left: none;
+                border-top: 1px solid var(--pink);
+                padding-top: 32px;
+            }
+
+            .cb-join {
+                padding: 24px 16px 20px;
+            }
+
+            .cb-block h3, .cb-col h3, .cb-join h3 {
+                font-size: 22px;
+            }
         }
 
         /* Fotografias page */
